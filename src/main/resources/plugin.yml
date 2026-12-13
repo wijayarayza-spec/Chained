@@ -1,0 +1,21 @@
+name: ElementalChains
+version: ${project.version}
+main: com.elementalchains.ElementalChainsPlugin
+api-version: '1.21'
+author: ElementalChains
+description: Five magical elemental chains with custom 3D items and unique powers.
+website: https://papermc.io
+
+commands:
+  chains:
+    description: Elemental Chains main command
+    usage: /<command> [give|remove|reload|info|equip|unequip]
+    aliases: [elementalchains, echains]
+
+permissions:
+  elementalchains.use:
+    description: Open the GUI, view info, equip owned chains and use abilities
+    default: true
+  elementalchains.admin:
+    description: Give/remove chains and reload the configuration
+    default: op

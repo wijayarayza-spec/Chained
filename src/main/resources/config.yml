@@ -1,0 +1,164 @@
+# ======================================================================
+#  Elemental Chains - configuration
+#  Messages use MiniMessage format: https://docs.advntr.dev/minimessage/
+#  Reload with /chains reload (no restart required).
+# ======================================================================
+
+settings:
+  # Item used as the "base" of every chain item. The resource pack replaces its
+  # model (via the item_model component), so players WITHOUT the pack just see
+  # this item. LEAD is a safe, non-placeable choice. Never use CHAIN.
+  base-material: LEAD
+  # Give a physical chain item with /chains give (right-click it to equip).
+  give-item: true
+  # If a player has no chain equipped when one is given, equip it automatically.
+  auto-equip-first-chain: true
+  # true = every player owns all five chains (they only need /chains or the GUI).
+  free-for-all: false
+  # Melee procs (lightning / fire circle / shark) may affect non-player mobs.
+  affect-mobs: true
+  # Allow abilities to target players in creative mode.
+  affect-creative-players: false
+  # If false, players on the same scoreboard team (with friendly fire OFF) are never targeted.
+  team-friendly-fire: false
+  # Drop chain items on death (ownership is stored separately, so this is cosmetic).
+  drop-chain-items-on-death: false
+  # How often (ticks) permanent potion passives are re-checked (milk buckets etc.).
+  passive-check-interval-ticks: 40
+  # Save player data every N minutes (also saved on quit / shutdown).
+  autosave-minutes: 5
+  debug: false
+
+particles:
+  enabled: true
+  # Multiplies every particle count (0 disables all particles).
+  multiplier: 1.0
+  # Ticks between ambient particle updates for equipped chains.
+  ambient-interval-ticks: 10
+
+# Optionally push the resource pack to players when they join.
+# Host Elemental-ChainsResourcePack.zip somewhere with a direct download link.
+resource-pack:
+  enabled: false
+  url: ""
+  # SHA-1 of the zip (40 hex chars). Strongly recommended.
+  sha1: ""
+  required: false
+  prompt: "<aqua>Elemental Chains</aqua> <gray>custom chain models"
+
+# Sounds are "namespaced.key volume pitch" - any vanilla or resource pack sound.
+
+chains:
+  lightning:
+    enabled: true
+    chance-percent: 5.0        # chance per successful melee hit
+    damage: 6.0                # HP (6 = 3 hearts) - exact, ignores armor
+    ambient-particles: true
+    sounds:
+      - "entity.lightning_bolt.thunder 1.0 1.0"
+      - "entity.lightning_bolt.impact 1.0 1.2"
+
+  fire:
+    enabled: true
+    chance-percent: 5.0
+    fire-resistance-amplifier: 0
+    ambient-particles: true
+    circle:
+      duration-seconds: 30
+      radius: 4.0
+      heal-amount: 1.0          # HP per pulse (owner ONLY)
+      heal-interval-ticks: 20
+      boundary-spacing: 0.5     # blocks between boundary particles
+    sounds:
+      - "item.firecharge.use 1.0 0.8"
+      - "block.fire.ambient 1.0 1.0"
+
+  water:
+    enabled: true
+    chance-percent: 5.0
+    ambient-particles: true
+    require-owner-underwater: true
+    shark:
+      damage: 6.0               # HP (3 hearts) in the single bite
+      search-radius: 16.0
+      scale: 2.4                # model size multiplier
+      start-distance: 5.0       # how far from the victim the shark appears
+      lunge-ticks: 9            # ticks between spawn and bite
+      model-yaw-offset-degrees: 180   # change to 0 if the shark swims backwards
+      summon-sounds:
+        - "entity.dolphin.splash 1.0 0.7"
+        - "entity.player.splash.high_speed 1.0 0.8"
+      attack-sounds:
+        - "entity.dolphin.attack 1.2 0.6"
+        - "entity.player.attack.crit 1.0 0.7"
+    bleeding:
+      duration-seconds: 8
+      total-damage: 6.0         # HP over the whole duration (3 hearts)
+      block-natural-regen: true
+
+  air:
+    enabled: true
+    ambient-particles: true
+    double-jump:
+      enabled: true
+      vertical-strength: 0.85
+      forward-strength: 0.35
+      sounds:
+        - "entity.bat.takeoff 0.7 1.4"
+    burst:
+      cooldown-seconds: 60
+      radius: 8.0
+      push-strength: 1.8
+      push-vertical: 0.5
+      slowness-seconds: 3
+      slowness-amplifier: 1
+      cancel-swap-on-cooldown: true   # F won't swap items while the chain is on cooldown
+      sounds:
+        - "entity.wind_charge.wind_burst 1.5 0.9"
+        - "entity.generic.explode 0.6 1.6"
+
+  earth:
+    enabled: true
+    ambient-particles: true
+    haste-amplifier: 0          # 0 = Haste I
+    tremor:
+      cooldown-seconds: 65
+      radius: 10.0
+      stun-seconds: 3.0
+      shake-intensity: 3.0      # degrees of camera jitter
+      shake-hurt-animation: true
+      cancel-swap-on-cooldown: true
+      sounds:
+        - "entity.generic.explode 1.5 0.5"
+        - "block.deepslate.break 1.5 0.5"
+        - "entity.ravager.step 1.5 0.5"
+
+messages:
+  prefix: "<dark_gray>[<gradient:#35C8FF:#5FAE3C>Chains</gradient>]</dark_gray> <gray>"
+  no-permission: "<red>You do not have permission to do that."
+  player-only: "<red>This command can only be used by a player."
+  player-not-found: "<red>Player '<white>{player}</white>' is not online."
+  unknown-chain: "<red>Unknown chain '<white>{chain}</white>'. Valid: lightning, fire, water, air, earth."
+  usage: "<yellow>Usage: <white>{usage}"
+  not-owned: "<red>You do not own the {chain}<red>."
+  chain-disabled: "<red>The {chain}<red> is disabled on this server."
+  equipped: "<green>You equipped the {chain}<green>."
+  already-equipped: "<yellow>The {chain}<yellow> is already equipped."
+  unequipped: "<yellow>You unequipped your chain."
+  nothing-equipped: "<yellow>You have no chain equipped."
+  given: "<green>Gave the {chain}<green> to <white>{player}</white>."
+  received: "<green>You received the {chain}<green>! Use <white>/chains</white> to equip it."
+  removed: "<green>Removed all chains from <white>{player}</white>."
+  removed-self: "<yellow>Your chains were removed."
+  reloaded: "<green>Configuration reloaded."
+  reload-warnings: "<yellow>Config reloaded with {count} warning(s) - check the console."
+  info-header: "<gradient:#35C8FF:#5FAE3C><bold>Elemental Chains</bold></gradient>"
+  cooldown: "<red>{ability} <gray>ready in <white>{seconds}s"
+  stunned: "<red>You are stunned!"
+  stun-title: "<red><bold>STUNNED"
+  stun-subtitle: "<gray>You cannot move or attack"
+  bleeding: "<dark_red>You are bleeding!"
+  fire-circle: "<gold>A healing fire circle ignites beneath you."
+  wind-burst: "<white>Wind Burst!"
+  tremor: "<gold>Tremor!"
+  disabled-ability: "<red>That ability is disabled."
